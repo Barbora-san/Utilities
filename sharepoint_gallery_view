@@ -1,0 +1,362 @@
+A customized SharePoint gallery layout focused on visual clarity and image presentation.
+
+Redesigned the default view to display larger image prewiews, with minimal visual elements and captions positioned at the pottom. {
+  "height": 470,
+  "width": 360,
+  "hideSelection": false,
+  "fillHorizontally": true,
+  "formatter": {
+    "elmType": "div",
+    "attributes": {
+      "class": "sp-card-container"
+    },
+    "children": [
+      {
+        "elmType": "div",
+        "attributes": {
+          "class": "sp-card-subContainer"
+        },
+        "style": {
+          "position": "relative",
+          "height": "100%",
+          "width": "100%",
+          "overflow": "hidden",
+          "border-radius": "12px",
+          "background-color": "#1b1b1b",
+          "box-shadow": "0 2px 8px rgba(0,0,0,0.20)"
+        },
+        "children": [
+          {
+            "elmType": "img",
+            "attributes": {
+              "src": "@thumbnail.512x432",
+              "alt": "[$FileLeafRef]",
+              "title": "[$FileLeafRef]"
+            },
+            "style": {
+              "position": "absolute",
+              "top": "0",
+              "left": "0",
+              "width": "100%",
+              "height": "100%",
+              "object-fit": "cover",
+              "display": "block",
+              "z-index": "1"
+            }
+          },
+          {
+            "elmType": "div",
+            "style": {
+              "position": "absolute",
+              "left": "0",
+              "right": "0",
+              "bottom": "0",
+              "height": "100%",
+              "background": "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 15%, rgba(0,0,0,0.65) 35%, rgba(0,0,0,0.90) 55%, rgba(0,0,0,1) 100%)",
+              "pointer-events": "none",
+              "z-index": "2"
+            }
+          },
+          {
+            "elmType": "button",
+            "attributes": {
+              "class": "sp-card-defaultClickButton",
+              "title": "=concat('Otevřít fotografii: ', [$FileLeafRef])",
+              "aria-label": "=concat('Otevřít fotografii: ', [$FileLeafRef])"
+            },
+            "style": {
+              "position": "absolute",
+              "top": "0",
+              "left": "0",
+              "right": "0",
+              "bottom": "0",
+              "width": "100%",
+              "height": "100%",
+              "margin": "0",
+              "padding": "0",
+              "border": "none",
+              "background-color": "transparent",
+              "cursor": "pointer",
+              "z-index": "3"
+            },
+            "customRowAction": {
+              "action": "defaultClick"
+            }
+          },
+          {
+            "elmType": "div",
+            "style": {
+              "position": "absolute",
+              "left": "0",
+              "right": "0",
+              "bottom": "0",
+              "padding": "100px 18px 18px 18px",
+              "box-sizing": "border-box",
+              "pointer-events": "none",
+              "z-index": "4"
+            },
+            "children": [
+              {
+                "elmType": "div",
+                "style": {
+                  "font-size": "20px",
+                  "font-weight": "700",
+                  "line-height": "25px",
+                  "color": "#ffffff",
+                  "text-shadow": "0 1px 4px rgba(0,0,0,0.95)",
+                  "overflow": "hidden",
+                  "text-overflow": "ellipsis",
+                  "white-space": "nowrap",
+                  "margin-bottom": "12px"
+                },
+                "txtContent": "[$FileLeafRef]"
+              },
+              {
+                "elmType": "div",
+                "style": {
+                  "display": "flex",
+                  "flex-direction": "row",
+                  "flex-wrap": "wrap",
+                  "align-items": "center",
+                  "column-gap": "20px",
+                  "row-gap": "7px",
+                  "margin-bottom": "13px"
+                },
+                "children": [
+                  {
+                    "elmType": "div",
+                    "style": {
+                      "display": "=if(length([$Lokalita]) == 0, 'none', 'flex')",
+                      "align-items": "center",
+                      "min-width": "0",
+                      "max-width": "160px",
+                      "color": "#ffffff",
+                      "font-size": "13px",
+                      "font-weight": "600",
+                      "text-shadow": "0 1px 3px rgba(0,0,0,0.95)"
+                    },
+                    "children": [
+                      {
+                        "elmType": "span",
+                        "attributes": {
+                          "iconName": "POI"
+                        },
+                        "style": {
+                          "font-size": "15px",
+                          "width": "18px",
+                          "min-width": "18px",
+                          "margin-right": "5px",
+                          "color": "rgba(255,255,255,0.85)"
+                        }
+                      },
+                      {
+                        "elmType": "div",
+                        "attributes": {
+                          "class": "sp-card-formatterRef"
+                        },
+                        "style": {
+                          "overflow": "hidden",
+                          "text-overflow": "ellipsis",
+                          "white-space": "nowrap"
+                        },
+                        "children": [
+                          {
+                            "columnFormatterReference": "[$Lokalita]"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "elmType": "div",
+                    "style": {
+                      "display": "=if(length([$Typfotografie]) == 0, 'none', 'flex')",
+                      "align-items": "center",
+                      "min-width": "0",
+                      "max-width": "140px",
+                      "color": "#ffffff",
+                      "font-size": "13px",
+                      "font-weight": "600",
+                      "text-shadow": "0 1px 3px rgba(0,0,0,0.95)"
+                    },
+                    "children": [
+                      {
+                        "elmType": "span",
+                        "attributes": {
+                          "iconName": "Tag"
+                        },
+                        "style": {
+                          "font-size": "15px",
+                          "width": "18px",
+                          "min-width": "18px",
+                          "margin-right": "5px",
+                          "color": "rgba(255,255,255,0.85)"
+                        }
+                      },
+                      {
+                        "elmType": "div",
+                        "attributes": {
+                          "class": "sp-card-formatterRef"
+                        },
+                        "style": {
+                          "overflow": "hidden",
+                          "text-overflow": "ellipsis",
+                          "white-space": "nowrap"
+                        },
+                        "children": [
+                          {
+                            "columnFormatterReference": "[$Typfotografie]"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "elmType": "div",
+                "style": {
+                  "height": "1px",
+                  "background-color": "rgba(255,255,255,0.28)",
+                  "margin-bottom": "12px"
+                }
+              },
+              {
+                "elmType": "div",
+                "style": {
+                  "display": "flex",
+                  "align-items": "center",
+                  "justify-content": "space-between",
+                  "gap": "12px"
+                },
+                "children": [
+                  {
+                    "elmType": "div",
+                    "style": {
+                      "display": "flex",
+                      "align-items": "center",
+                      "min-width": "0",
+                      "flex-grow": "1"
+                    },
+                    "children": [
+                      {
+                        "elmType": "img",
+                        "attributes": {
+                          "src": "=getUserImage([$Editor.email], 'S')",
+                          "alt": "[$Editor.title]",
+                          "title": "[$Editor.title]"
+                        },
+                        "style": {
+                          "display": "=if(length([$Editor.email]) == 0, 'none', 'block')",
+                          "width": "28px",
+                          "height": "28px",
+                          "min-width": "28px",
+                          "border-radius": "50%",
+                          "object-fit": "cover",
+                          "border": "1px solid rgba(255,255,255,0.70)",
+                          "margin-right": "8px"
+                        }
+                      },
+                      {
+                        "elmType": "div",
+                        "style": {
+                          "min-width": "0"
+                        },
+                        "children": [
+                          {
+                            "elmType": "div",
+                            "style": {
+                              "font-size": "10px",
+                              "line-height": "13px",
+                              "color": "rgba(255,255,255,0.72)",
+                              "text-shadow": "0 1px 2px rgba(0,0,0,0.9)"
+                            },
+                            "txtContent": "Upravil(a)"
+                          },
+                          {
+                            "elmType": "div",
+                            "style": {
+                              "font-size": "12px",
+                              "line-height": "16px",
+                              "font-weight": "600",
+                              "color": "#ffffff",
+                              "text-shadow": "0 1px 2px rgba(0,0,0,0.9)",
+                              "overflow": "hidden",
+                              "text-overflow": "ellipsis",
+                              "white-space": "nowrap"
+                            },
+                            "txtContent": "=if(length([$Editor.title]) == 0, '–', [$Editor.title])"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "elmType": "div",
+                    "style": {
+                      "display": "flex",
+                      "align-items": "center",
+                      "flex-shrink": "0",
+                      "color": "#ffffff"
+                    },
+                    "children": [
+                      {
+                        "elmType": "span",
+                        "attributes": {
+                          "iconName": "Calendar"
+                        },
+                        "style": {
+                          "font-size": "14px",
+                          "margin-right": "6px",
+                          "color": "rgba(255,255,255,0.82)"
+                        }
+                      },
+                      {
+                        "elmType": "div",
+                        "children": [
+                          {
+                            "elmType": "div",
+                            "style": {
+                              "font-size": "10px",
+                              "line-height": "13px",
+                              "color": "rgba(255,255,255,0.72)",
+                              "text-shadow": "0 1px 2px rgba(0,0,0,0.9)"
+                            },
+                            "txtContent": "Aktualizováno"
+                          },
+                          {
+                            "elmType": "div",
+                            "style": {
+                              "font-size": "12px",
+                              "line-height": "16px",
+                              "font-weight": "600",
+                              "color": "#ffffff",
+                              "text-shadow": "0 1px 2px rgba(0,0,0,0.9)"
+                            },
+                            "txtContent": "=if([$Modified.displayValue] == '', '–', [$Modified.displayValue])"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "style": {
+      "height": "100%",
+      "overflow": "hidden",
+      "box-sizing": "border-box",
+      "background-color": "#ffffff",
+      "border-radius": "12px",
+      "box-shadow": "0 3px 12px rgba(0,0,0,0.15)",
+      "cursor": "pointer",
+      "width": "100%",
+      "padding": "6px"
+    }
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/tile-formatting.schema.json"
+}
